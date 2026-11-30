@@ -2,6 +2,10 @@
 
 Nonlinear modelling and pose control of a six-degree-of-freedom underwater vehicle using **MATLAB and Simulink**.
 
+![3D animation of the vehicle tracking a figure-eight trajectory with the adaptive controller](docs/figures/adaptive-tracking-3d.gif)
+
+*Adaptive controller tracking a figure-eight path with varying yaw (animation sped up 2x).*
+
 University course project, July 2025. Authors: **Mariateresa Ciuoffi and Gennaro D’Alessio**.
 
 The project investigates how an underwater vehicle can maintain its pose and follow a planned trajectory despite hydrodynamic effects and current disturbances. It combines a nonlinear vehicle model, trajectory planning, a controller with a model-based formulation, and an adaptive controller using a quaternion orientation error.
@@ -32,20 +36,20 @@ The simulated controller applies six generalized force/moment inputs directly. I
 
 | Model | State and feedback | Control formulation |
 | --- | --- | --- |
-| `ControlA.slx` | Position and Euler angles in the inertial frame | A model-based structure with PID feedback and restoring-force compensation. The full inertia/Coriolis/damping feedforward expression is retained in the code but is commented out in the saved version. |
+| `ControlA.slx` | Position and Euler angles in the inertial frame | A model-based structure with PID feedback and restoring-force compensation. The full inertia/Coriolis/damping feedforward term is implemented but disabled in the saved configuration. |
 | `ControlE.slx` | Body-frame velocities, body-frame position error and quaternion orientation error | Adaptive feedback with a nine-component estimate used to compensate generalized forces and moments. |
 
 
 
 ## Experiments and reported results
 
-The original presentation includes:
+The project presentation reports three experiments:
 
 - **Regulation:** maintaining a nearly constant position and orientation under disturbances.
 - **Tracking:** following a planar trajectory with two lobes and a varying yaw reference.
 - **Adaptation:** observing the evolution of the compensation estimates and comparing with a non-adaptive variant.
 
-The following figures were extracted from the original project presentation. They document the reported experiments; they have not been regenerated from the current saved models, whose settings and active control expressions require revalidation. The two saved models also use different yaw references and disturbance representations, so these figures should not be treated as a controlled quantitative comparison.
+The figures below come from the project presentation. The two controllers were tested with different yaw references and disturbance models, so the plots show the qualitative behaviour of each controller rather than a head-to-head quantitative comparison.
 
 ### Adaptive trajectory tracking
 
@@ -57,13 +61,13 @@ The following figures were extracted from the original project presentation. The
 
 Additional figures: [model-based tracking](docs/figures/model-based-tracking.png) and [adaptive tracking errors](docs/figures/adaptive-tracking-errors.png).
 
-The complete explanation and reported results are available in the [project presentation](docs/presentation.pdf). An [editable PowerPoint version](docs/presentation.pptx) is also included.
+The complete explanation and results are available in the [project presentation](docs/presentation.pdf).
 
 ## Requirements
 
 - MATLAB and Simulink. The models were saved in **R2024b**.
 - Run the models with `matlab/` as the MATLAB current folder, so their initialization and animation callbacks can find the scripts.
-- A standard `skew.m` helper is included to construct the 3D cross-product matrix used by the models.
+- `skew.m` builds the 3D cross-product (skew-symmetric) matrix used by the models.
 
 The project uses 1 ms reference sampling and Zero-Order Hold blocks. The continuous solver is configured as variable-step automatic.
 
@@ -109,11 +113,13 @@ For regulation experiments, select the corresponding nearly constant reference g
 | `matlab/linearpath.m`, `matlab/circularpath.m` | Path primitives and time profiles |
 | `matlab/plotA.m`, `matlab/plotE.m` | Plotting and figure export |
 | `matlab/VidControlA.m`, `matlab/vidControlE.m`, `matlab/vid.m` | Vehicle animations |
-| `matlab/skew.m` | Standard cross-product helper added for this repository package |
-| `docs/` | Presentation, result figures and implementation notes |
+| `matlab/skew.m` | Skew-symmetric (cross-product) matrix helper |
+| `docs/` | Presentation, result figures and known limitations |
 
 Simulink caches and generated plotting folders are excluded from version control.
 
 
-See [implementation notes](docs/IMPLEMENTATION_NOTES.md) for the concrete source-level findings. The archived plots do not establish unique physical-parameter identification or a stability guarantee for the current saved implementation.
+## Known limitations and next steps
+
+After the course I reviewed the code again and listed the issues I found, together with the planned fixes, in [known limitations](docs/KNOWN_LIMITATIONS.md).
 
